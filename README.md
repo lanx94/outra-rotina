@@ -10,7 +10,8 @@ Projeto da disciplina Atividade Extensionista II (CST em Análise e Desenvolvime
 2. O app explica os sinais que ela marcou.
 3. Ela monta um plano: mantém a deixa e a recompensa e troca a rotina.
 4. O app mostra onde buscar ajuda gratuita.
-5. Um formulário opcional recolhe a opinião sobre o app.
+5. O botão "Estou com vontade agora" abre uma respiração guiada.
+6. Um formulário opcional recolhe a opinião sobre o app.
 
 O app não faz diagnóstico. As perguntas e a regra do resultado foram escritas para este projeto e não são um teste clínico validado.
 

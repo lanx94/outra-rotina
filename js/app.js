@@ -82,6 +82,7 @@ function telaInicio() {
       <div>
         <h1 tabindex="-1">Todo hábito é um ciclo. Dá para mudar o caminho.</h1>
         <p>Escolha um tema e responda 9 perguntas rápidas. Você vai entender o que dispara o hábito e o que fazer com isso.</p>
+        <a class="botao verde vontade" href="#/vontade">Estou com vontade agora</a>
       </div>
       ${anel("animado")}
     </section>
@@ -334,6 +335,156 @@ function montarPlano(dados, t) {
   };
 }
 
+/* ---------- Hora da vontade: respiração guiada ---------- */
+
+let pararExercicio = () => {}; // a tela aberta troca por uma função que desliga a animação
+
+function telaVontade(id) {
+  const ex = EXERCICIOS[id];
+  const outros = Object.entries(EXERCICIOS).filter(([k]) => k !== id);
+  desenhar(`
+    <h1 tabindex="-1">Respire comigo antes de decidir</h1>
+    <p>${ex.nome}. ${ex.resumo}</p>
+    <div class="respiro">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <rect class="trilho" x="20" y="20" width="200" height="200" rx="12"/>
+        <circle class="bolinha" r="13" cx="20" cy="220"/>
+      </svg>
+      <div class="respiro-texto">
+        <strong id="fase" aria-live="assertive">Prepare-se</strong>
+        <span id="segundos" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p id="volta" class="miudo centro"></p>
+    <div class="acoes"><button class="botao claro" id="pausar">Pausar</button></div>
+    <p class="miudo">${ex.cuidado}</p>
+    ${outros.length ? `<h2>Outros exercícios</h2><ul class="contatos">${outros.map(([k, o]) =>
+      `<li class="contato"><h3>${o.nome}</h3><p>${o.resumo}</p><a class="link" href="#/vontade/${k}">Fazer este</a></li>`).join("")}</ul>` : ""}
+  `);
+  rodarExercicio(ex);
+}
+
+/* Caminho da bolinha: sobe, anda para a direita, desce e volta para a esquerda */
+const CANTOS = [[20, 220], [20, 20], [220, 20], [220, 220]];
+
+function rodarExercicio(ex) {
+  const elFase = document.getElementById("fase");
+  const elSegundos = document.getElementById("segundos");
+  const elVolta = document.getElementById("volta");
+  const botao = document.getElementById("pausar");
+  const bolinha = conteudo.querySelector(".bolinha");
+  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const duracaoVolta = ex.fases.reduce((soma, f) => soma + f.segundos, 0);
+  let tempo = -3; // 3 segundos para a pessoa se ajeitar
+  let anterior = null;
+  let pausado = false;
+  let quadro = 0;
+  let faseAtual = null;
+  let telaAcesa = null;
+  let ativo = true;
+
+  /* Pede para o celular não apagar a tela durante o exercício */
+  navigator.wakeLock?.request("screen").then(t => {
+    if (ativo) telaAcesa = t; else t.release();
+  }).catch(() => {});
+
+  pararExercicio = () => {
+    ativo = false;
+    cancelAnimationFrame(quadro);
+    telaAcesa?.release();
+    pararExercicio = () => {};
+  };
+
+  function passo(agora) {
+    if (!ativo) return;
+    /* O limite evita um salto quando a pessoa sai do app e volta */
+    if (anterior !== null && !pausado) tempo += Math.min((agora - anterior) / 1000, 0.25);
+    anterior = agora;
+
+    if (tempo < 0) {
+      elSegundos.textContent = Math.ceil(-tempo);
+    } else {
+      const volta = Math.floor(tempo / duracaoVolta);
+      if (volta >= ex.voltas) {
+        pararExercicio();
+        return telaDepoisDeRespirar();
+      }
+      let resto = tempo % duracaoVolta;
+      let i = 0;
+      while (resto >= ex.fases[i].segundos) resto -= ex.fases[i++].segundos;
+
+      const chave = `${volta}-${i}`;
+      if (chave !== faseAtual) {
+        faseAtual = chave;
+        elFase.textContent = ex.fases[i].texto;
+        elVolta.textContent = `Volta ${volta + 1} de ${ex.voltas}`;
+        navigator.vibrate?.(60); // ajuda quem está de olhos fechados (Android)
+      }
+      elSegundos.textContent = Math.ceil(ex.fases[i].segundos - resto);
+
+      const [x1, y1] = CANTOS[i % 4];
+      const [x2, y2] = CANTOS[(i + 1) % 4];
+      const parte = semMovimento ? 0 : resto / ex.fases[i].segundos;
+      bolinha.setAttribute("cx", x1 + (x2 - x1) * parte);
+      bolinha.setAttribute("cy", y1 + (y2 - y1) * parte);
+    }
+    quadro = requestAnimationFrame(passo);
+  }
+
+  botao.onclick = () => {
+    pausado = !pausado;
+    botao.textContent = pausado ? "Continuar" : "Pausar";
+  };
+  quadro = requestAnimationFrame(passo);
+}
+
+function telaDepoisDeRespirar() {
+  desenhar(`
+    <h1 tabindex="-1">Como está a vontade agora?</h1>
+    <div class="respostas">
+      <button id="passou">Passou ou diminuiu</button>
+      <button id="forte">Ainda está forte</button>
+    </div>
+  `);
+  conteudo.querySelector("h1").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+  document.getElementById("passou").onclick = () => telaVontadePassou(true);
+  document.getElementById("forte").onclick = () => telaVontadePassou(false);
+}
+
+function telaVontadePassou(passou) {
+  const repare = `
+    <h2>Descubra o que disparou</h2>
+    <p>Pense na resposta destas cinco perguntas. Quando a vontade voltar, compare. O que se repetir é o seu gatilho.</p>
+    <ul class="repare">${REPARE.map(r => `<li>${r}</li>`).join("")}</ul>
+    ${fonte(["habito", "guia final"])}`;
+
+  desenhar(passou ? `
+    <h1 tabindex="-1">Você abriu um espaço entre a vontade e a ação</h1>
+    <p>É nesse espaço que dá para escolher. Quanto mais você pratica, mais fácil fica lembrar de parar.</p>
+    ${fonte(["dopamina", "capítulo 5"])}
+    ${repare}
+    <div class="acoes">
+      <a class="botao verde" href="#/">Entender meu hábito</a>
+      <button class="botao claro" id="de-novo">Respirar de novo</button>
+    </div>` : `
+    <h1 tabindex="-1">Tudo bem. Vamos por partes</h1>
+    <ul class="repare">
+      <li><strong>Saia de perto.</strong> Mude de cômodo, vá para a rua ou deixe o celular longe.</li>
+      <li><strong>Espere 15 minutos</strong> antes de decidir e faça outra coisa nesse tempo.</li>
+      <li><strong>Fale com alguém</strong> de confiança. Uma mensagem já ajuda.</li>
+    </ul>
+    <div class="acoes"><button class="botao verde" id="de-novo">Respirar de novo</button></div>
+    <h2>Se precisar conversar agora</h2>
+    ${LINHA_CVV}
+    <p><a class="link" href="#/ajuda">Ver todos os contatos de ajuda</a></p>
+    ${repare}`);
+  document.getElementById("de-novo").onclick = navegar;
+  conteudo.querySelector("h1").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
 /* ---------- Ajuda, sobre e feedback ---------- */
 
 function telaAjuda() {
@@ -364,6 +515,7 @@ function telaSobre() {
     <ul class="ideias">
       <li><h3>O ciclo do hábito</h3><p>Deixa, rotina e recompensa. Para mudar, mantenha a deixa e a recompensa e troque a rotina. Esta é a base do app.</p>${fonte(["habito", "capítulos 1 e 3"])}</li>
       <li><h3>A balança do prazer</h3><p>Prazer demais, repetido, pesa para o lado do desconforto. Criar distância entre a vontade e o ato ajuda a reequilibrar.</p>${fonte(["dopamina", "capítulos 3 e 5"])}</li>
+      <li><h3>A pausa antes de agir</h3><p>Respirar e esperar cria um espaço entre a vontade e o ato. A respiração quadrática é um exercício conhecido de relaxamento e não vem dos livros.</p>${fonte(["dopamina", "capítulo 5"])}</li>
       <li><h3>O “ainda não”</h3><p>Uma recaída mostra o que ajustar no plano. Ela não define quem você é.</p>${fonte(["mindset", "capítulo 8"])}</li>
     </ul>
     <h2>Referências</h2>
@@ -409,6 +561,7 @@ function trocarEndereco(novo) {
 let primeiraTela = true;
 
 function navegar() {
+  pararExercicio();
   const [tela, id, numero] = location.hash.replace(/^#\/?/, "").split("/");
   const temaExiste = Object.hasOwn(TEMAS, id || "");
 
@@ -416,12 +569,13 @@ function navegar() {
   else if (tela === "pergunta" && temaExiste) telaPergunta(id, Number(numero));
   else if (tela === "resultado" && temaExiste) telaResultado(id);
   else if (tela === "plano" && temaExiste) telaPlano(id);
+  else if (tela === "vontade") telaVontade(Object.hasOwn(EXERCICIOS, id || "") ? id : Object.keys(EXERCICIOS)[0]);
   else if (tela === "ajuda") telaAjuda();
   else if (tela === "sobre") telaSobre();
   else if (tela === "feedback") telaDeFeedback();
   else telaInicio();
 
-  const aba = ["ajuda", "sobre"].includes(tela) ? tela : tela === "" ? "inicio" : null;
+  const aba = ["vontade", "ajuda", "sobre"].includes(tela) ? tela : tela === "" ? "inicio" : null;
   document.querySelectorAll(".barra a").forEach(a => {
     if (a.dataset.aba === aba) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");

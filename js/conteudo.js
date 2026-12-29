@@ -202,6 +202,29 @@ const RESULTADOS = {
   }
 };
 
+/* ---------- Exercícios para a hora da vontade ----------
+  Para acrescentar outro exercício de respiração, copie um bloco e mude
+  o nome, o texto e as fases. Cada fase tem o texto e a duração em segundos.
+  O primeiro da lista é o que abre pelo botão "Estou com vontade agora".
+*/
+const EXERCICIOS = {
+  quadrada: {
+    nome: "Respiração quadrática",
+    resumo: "Quatro tempos iguais, de 4 segundos cada.",
+    voltas: 4,
+    fases: [
+      { texto: "Puxe o ar", segundos: 4 },
+      { texto: "Segure", segundos: 4 },
+      { texto: "Solte o ar", segundos: 4 },
+      { texto: "Segure vazio", segundos: 4 }
+    ],
+    cuidado: "Se sentir tontura ou falta de ar, pare e respire normalmente. Se você está grávida ou tem problema no coração ou no pulmão, não segure o ar: só puxe e solte devagar."
+  }
+};
+
+/* Categorias de gatilho do guia final de O Poder do Hábito */
+const REPARE = ["Onde estou?", "Que horas são?", "O que estou sentindo?", "Quem está por perto?", "O que fiz logo antes?"];
+
 /* ---------- Plano: baseado no guia final de O Poder do Hábito ---------- */
 const DEIXAS = [
   { id: "lugar", texto: "Um lugar", exemplo: "Ex.: chegar em casa, passar em frente ao bar", inicio: "eu estiver neste lugar" },

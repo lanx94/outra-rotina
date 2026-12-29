@@ -139,6 +139,20 @@ h1:focus, h2:focus, main:focus { outline: none; }
 .link, .voltar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .acoes { display: grid; justify-items: center; gap: 8px; margin-top: 1rem; }
 
+/* Respiração guiada */
+.respiro { position: relative; width: min(78vw, 290px); margin: 1.5rem auto 0; }
+.respiro svg { display: block; width: 100%; overflow: visible; }
+.trilho { fill: var(--papel); stroke: var(--linha); stroke-width: 10; }
+.bolinha { fill: var(--rotina); }
+.respiro-texto { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px; }
+.respiro-texto strong { font: 700 1.35rem/1.2 Montserrat, sans-serif; }
+.respiro-texto span { font: 800 3rem/1 Montserrat, sans-serif; min-height: 3rem; font-variant-numeric: tabular-nums; }
+.centro { text-align: center; min-height: 1.6em; }
+.repare { margin-top: 1rem; }
+.repare li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--linha); position: relative; }
+.repare li::before { content: ""; position: absolute; left: 0; top: 1.3em; width: 10px; height: 10px; border-radius: 50%; background: var(--rotina); }
+.repare li:nth-child(even)::before { background: var(--recompensa); }
+
 /* Perguntas */
 .progresso { display: flex; gap: 5px; margin-top: 8px; }
 .progresso i { flex: 1; height: 8px; border-radius: 9px; background: var(--linha); }
