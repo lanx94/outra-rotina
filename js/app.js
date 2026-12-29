@@ -26,19 +26,19 @@ function desenhar(html) {
 
 /* ---------- Peças visuais ---------- */
 
-/* O anel do hábito: três arcos (deixa, rotina, recompensa) */
+/* O anel do hábito: três setas (deixa, rotina, recompensa) */
 function anel(classe = "") {
   return `
   <svg class="anel ${classe}" viewBox="0 0 320 250" role="img" aria-label="O ciclo do hábito: a deixa leva à rotina, a rotina leva à recompensa, e a recompensa reforça a deixa.">
-    <g fill="none" stroke-width="20" stroke-linecap="round">
-      <path class="arco deixa" d="M92.4 162.6 A78 78 0 0 1 137.4 50.4"/>
-      <path class="arco rotina" d="M182.6 50.4 A78 78 0 0 1 227.6 162.6"/>
-      <path class="arco recompensa" d="M206 187.6 A78 78 0 0 1 114 187.6"/>
+    <g stroke-width="20" stroke-linejoin="round">
+      <g class="arco deixa"><path d="M91.1 161.6A78 78 0 0 1 114.2 61.9" fill="none"/><path class="ponta" d="M127.4 83.2L149.1 47.8L96.6 43.8z"/></g>
+      <g class="arco rotina"><path d="M162.7 47.0A78 78 0 0 1 237.6 116.8" fill="none"/><path class="ponta" d="M212.5 117.6L232.3 154.2L262.0 110.7z"/></g>
+      <g class="arco recompensa"><path d="M226.1 166.3A78 78 0 0 1 128.3 196.3" fill="none"/><path class="ponta" d="M140.1 174.1L98.5 173.0L121.4 220.5z"/></g>
     </g>
     <g class="anel-texto" text-anchor="middle">
       <text x="42" y="76">Deixa</text>
       <text x="284" y="76">Rotina</text>
-      <text x="160" y="238">Recompensa</text>
+      <text x="160" y="243">Recompensa</text>
     </g>
   </svg>`;
 }

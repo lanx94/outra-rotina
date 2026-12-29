@@ -110,9 +110,10 @@ h1:focus, h2:focus, main:focus { outline: none; }
 /* Início */
 .abertura { display: grid; gap: 8px; align-items: center; }
 .anel { width: min(100%, 300px); margin: 12px auto 0; display: block; }
-.arco.deixa { stroke: var(--deixa); }
-.arco.rotina { stroke: var(--rotina); }
-.arco.recompensa { stroke: var(--recompensa); }
+.arco.deixa { stroke: var(--deixa); fill: var(--deixa); }
+.arco.rotina { stroke: var(--rotina); fill: var(--rotina); }
+.arco.recompensa { stroke: var(--recompensa); fill: var(--recompensa); }
+.ponta { stroke-width: 4; }
 .anel-texto text { font: 700 16px Montserrat, sans-serif; fill: var(--tinta); }
 .temas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
 .temas a {
@@ -214,5 +215,5 @@ input[type="text"], textarea {
   .botao, .temas a, .respostas button { transition: transform .12s, border-color .12s; }
   /* Só a rotina muda de lugar: a ideia central do app */
   .animado .rotina { transform-origin: 160px 125px; animation: trocar 1.1s .4s cubic-bezier(.2,.8,.2,1) both; }
-  @keyframes trocar { from { stroke: var(--linha); transform: translate(26px, -10px); } }
+  @keyframes trocar { from { stroke: var(--linha); fill: var(--linha); transform: translate(26px, -10px); } }
 }
