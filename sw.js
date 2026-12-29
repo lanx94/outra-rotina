@@ -2,7 +2,7 @@
   Guarda os arquivos do app no celular para ele abrir sem internet.
   Ao publicar uma mudança, aumente o número da versão.
 */
-const VERSAO = "outra-rotina-v3";
+const VERSAO = "outra-rotina-v4";
 const ARQUIVOS = [
   "./", "index.html", "css/estilo.css", "js/conteudo.js", "js/app.js",
   "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png",

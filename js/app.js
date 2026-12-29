@@ -56,7 +56,9 @@ function icone(id) {
 }
 
 function fonte(f) {
-  return f ? `<p class="fonte">${LIVROS[f[0]]}, ${f[1]}</p>` : "";
+  if (!f) return "";
+  if (Array.isArray(f)) return `<p class="fonte">Fonte: ${LIVROS[f[0]]}, ${f[1]}</p>`;
+  return `<p class="fonte">Fonte: <a href="${FONTES[f].link}" target="_blank" rel="noopener noreferrer">${FONTES[f].nome}</a></p>`;
 }
 
 function cartaoAjuda(id) {
@@ -74,6 +76,11 @@ const ASSINATURA = `
     <img class="so-escuro" src="marca/logo-negativo.png" alt="Marineli Systems" width="560" height="230">
   </footer>`;
 
+/* Aviso para quem não pode parar de uma vez */
+function avisoDeParada(t) {
+  return t.abstinencia ? `<p class="alerta">${t.abstinencia}</p>${fonte(t.fonteAbstinencia)}` : "";
+}
+
 /* ---------- Telas ---------- */
 
 function telaInicio() {
@@ -86,12 +93,14 @@ function telaInicio() {
       </div>
       ${anel("animado")}
     </section>
+    <a class="chamada-entender" href="#/entender"><strong>Entenda o hábito</strong><span>Como ele nasce, por que é difícil largar e que problemas pode causar</span></a>
     <h2>Sobre o que você quer pensar?</h2>
     <ul class="temas">
       ${Object.entries(TEMAS).map(([id, t]) => `<li><a href="#/tema/${id}">${icone(id)}<span>${t.nome}</span></a></li>`).join("")}
     </ul>
     <p class="miudo">Sem cadastro. Suas respostas não são salvas nem enviadas. O app não faz diagnóstico.</p>
     <div id="instalar"></div>
+    <p class="rodape-links"><a class="link" href="#/sobre">Sobre o app e fontes</a> <a class="link" href="#/feedback">Opinar</a></p>
     ${ASSINATURA}
   `);
   mostrarInstalacao();
@@ -104,8 +113,9 @@ function telaTema(id) {
     <h1 tabindex="-1">${t.nome}</h1>
     <p>São 9 perguntas. Pense nos <strong>últimos três meses</strong> e responda com sinceridade. Só você vai ver.</p>
     <p>No final, o app mostra os sinais que você marcou e o que cada um quer dizer. É uma reflexão, não um exame. Só um profissional pode dar diagnóstico.</p>
-    ${t.semPlano ? `<p class="alerta">${t.abstinencia}</p>` : ""}
+    ${t.semPlano ? avisoDeParada(t) : ""}
     <button class="botao verde" id="comecar">Começar</button>
+    <p><a class="link" href="#/entender/${id}">Antes, quero entender os problemas</a></p>
   `);
   document.getElementById("comecar").onclick = () => {
     estado.tema = id;
@@ -191,7 +201,7 @@ function telaResultado(id) {
   const blocoPlano = t.semPlano ? "" : `
     <section class="chamada">
       <h2>Monte sua outra rotina</h2>
-      <p>Quem muda um hábito costuma manter o gatilho e a recompensa, e trocar só o que faz no meio. O app ajuda você a escrever esse plano em 4 passos.</p>
+      <p>A regra de O Poder do Hábito é manter o gatilho e a recompensa, e trocar só o que se faz no meio. O app ajuda você a escrever esse plano em 4 passos.</p>
       <a class="botao verde" href="#/plano/${id}">Montar meu plano</a>
     </section>`;
 
@@ -199,9 +209,9 @@ function telaResultado(id) {
     <p class="miudo">${t.nome}</p>
     <h1 tabindex="-1">${r.titulo}</h1>
     <p>${r.texto}</p>
-    ${t.abstinencia && nivel !== "poucos" ? `<p class="alerta">${t.abstinencia}</p>` : ""}
+    ${nivel !== "poucos" ? avisoDeParada(t) : ""}
     ${nivel === "muitos" ? blocoAjuda + listaSinais + blocoPlano : listaSinais + blocoPlano + blocoAjuda}
-    <p class="ainda">Se já tentou mudar e não deu, troque “eu não consigo” por “<strong>ainda</strong> não consegui”. Força de vontade não é algo que se tem ou não se tem. Ela precisa de estratégia e apoio.</p>
+    <p class="ainda">Se já tentou mudar e não deu, troque “eu não consigo” por “<strong>ainda</strong> não consegui”. Força de vontade não é algo que se tem ou não se tem. Ela precisa de ajuda.</p>
     ${fonte(["mindset", "capítulo 8"])}
     <p class="miudo">Este resultado é uma reflexão e não substitui a avaliação de um profissional de saúde.</p>
     <div class="acoes">
@@ -229,7 +239,7 @@ function telaPlano(id) {
     <a class="voltar" href="${respondeuTudo(id) ? `#/resultado/${id}` : `#/tema/${id}`}">Voltar</a>
     <h1 tabindex="-1">Meu plano</h1>
     <p>A rotina que você quer mudar: <strong>${t.rotina}</strong>.</p>
-    ${t.abstinencia ? `<p class="alerta">${t.abstinencia}</p>` : ""}
+    ${avisoDeParada(t)}
     <form id="form-plano">
       <fieldset class="passo deixa">
         <legend>1. O que costuma disparar a vontade?</legend>
@@ -358,6 +368,7 @@ function telaVontade(id) {
     <p id="volta" class="miudo centro"></p>
     <div class="acoes"><button class="botao claro" id="pausar">Pausar</button></div>
     <p class="miudo">${ex.cuidado}</p>
+    ${fonte(ex.fonte)}
     ${outros.length ? `<h2>Outros exercícios</h2><ul class="contatos">${outros.map(([k, o]) =>
       `<li class="contato"><h3>${o.nome}</h3><p>${o.resumo}</p><a class="link" href="#/vontade/${k}">Fazer este</a></li>`).join("")}</ul>` : ""}
   `);
@@ -462,7 +473,7 @@ function telaVontadePassou(passou) {
 
   desenhar(passou ? `
     <h1 tabindex="-1">Você abriu um espaço entre a vontade e a ação</h1>
-    <p>É nesse espaço que dá para escolher. Quanto mais você pratica, mais fácil fica lembrar de parar.</p>
+    <p>É nesse espaço que dá para escolher.</p>
     ${fonte(["dopamina", "capítulo 5"])}
     ${repare}
     <div class="acoes">
@@ -472,8 +483,8 @@ function telaVontadePassou(passou) {
     <h1 tabindex="-1">Tudo bem. Vamos por partes</h1>
     <ul class="repare">
       <li><strong>Saia de perto.</strong> Mude de cômodo, vá para a rua ou deixe o celular longe.</li>
-      <li><strong>Espere 15 minutos</strong> antes de decidir e faça outra coisa nesse tempo.</li>
-      <li><strong>Fale com alguém</strong> de confiança. Uma mensagem já ajuda.</li>
+      <li><strong>Faça outra coisa por 15 minutos</strong> e veja se a vontade continua.</li>
+      <li><strong>Fale com alguém</strong> de confiança. Pode ser por mensagem.</li>
     </ul>
     <div class="acoes"><button class="botao verde" id="de-novo">Respirar de novo</button></div>
     <h2>Se precisar conversar agora</h2>
@@ -483,6 +494,55 @@ function telaVontadePassou(passou) {
   document.getElementById("de-novo").onclick = navegar;
   conteudo.querySelector("h1").focus({ preventScroll: true });
   window.scrollTo(0, 0);
+}
+
+/* ---------- Entenda o hábito ---------- */
+
+function telaEntender() {
+  desenhar(`
+    <h1 tabindex="-1">Entenda o hábito</h1>
+    <p>Como um hábito nasce, por que é difícil largar e o que ajuda a mudar.</p>
+    ${anel()}
+    <div class="topicos">
+      ${ENTENDER.map((e, i) => `
+        <details ${i === 0 ? "open" : ""}>
+          <summary>${e.titulo}</summary>
+          <p>${e.texto}</p>
+          ${e.fontes.map(fonte).join("")}
+        </details>`).join("")}
+    </div>
+    <h2>Os problemas de cada hábito</h2>
+    <ul class="temas">
+      ${Object.entries(TEMAS).map(([id, t]) => `<li><a href="#/entender/${id}">${icone(id)}<span>${t.nome}</span></a></li>`).join("")}
+    </ul>
+  `);
+}
+
+function telaProblemas(id) {
+  const p = PROBLEMAS[id];
+  const [deixa, rotina, recompensa] = p.ciclo;
+  desenhar(`
+    <a class="voltar" href="#/entender">Entenda o hábito</a>
+    <h1 tabindex="-1">${TEMAS[id].nome}: entenda os problemas</h1>
+    <h2>Um exemplo de ciclo</h2>
+    <ol class="ciclo">
+      <li class="deixa"><b>Deixa</b>${deixa}</li>
+      <li class="rotina"><b>Rotina</b>${rotina}</li>
+      <li class="recompensa"><b>Recompensa</b>${recompensa}</li>
+    </ol>
+    <p class="miudo">Exemplo criado para este app. O seu ciclo pode ser outro.</p>
+    ${p.numeros.length ? `<h2>Em números</h2><ul class="numeros">${p.numeros.map(n =>
+      `<li><strong>${n.valor}</strong><p>${n.texto}</p>${fonte(n.fonte)}</li>`).join("")}</ul>` : ""}
+    <h2>O que pode causar</h2>
+    ${p.aviso ? `<p>${p.aviso}</p>` : ""}
+    <ul class="ideias">
+      ${p.itens.map(x => `<li><h3>${x.titulo}</h3><p>${x.texto}</p>${fonte(x.fonte)}</li>`).join("")}
+    </ul>
+    <div class="acoes">
+      <a class="botao verde" href="#/tema/${id}">Responder às 9 perguntas</a>
+      <a class="link" href="#/ajuda">Onde buscar ajuda</a>
+    </div>
+  `);
 }
 
 /* ---------- Ajuda, sobre e feedback ---------- */
@@ -508,18 +568,20 @@ function telaSobre() {
     <h1 tabindex="-1">Sobre o app</h1>
     <p>O Outra Rotina é um projeto de extensão de estudantes de Análise e Desenvolvimento de Sistemas. Ele ajuda a perceber hábitos que podem estar virando dependência e mostra onde buscar apoio.</p>
     <h2>O que ele não faz</h2>
-    <p>Não dá diagnóstico e não substitui médico ou psicólogo. As perguntas e a regra do resultado foram escritas para este projeto, a partir dos livros abaixo. Não são um teste clínico validado.</p>
+    <p>Não dá diagnóstico e não substitui médico ou psicólogo. As perguntas e a regra do resultado foram escritas para este projeto, a partir das fontes abaixo. Não são um teste clínico validado.</p>
     <h2>Sua privacidade</h2>
     <p>Suas respostas e seu plano ficam só na memória do celular e somem quando você fecha o app. Só o formulário de opinião é enviado, e apenas quando você aperta o botão.</p>
     <h2>As ideias por trás</h2>
     <ul class="ideias">
       <li><h3>O ciclo do hábito</h3><p>Deixa, rotina e recompensa. Para mudar, mantenha a deixa e a recompensa e troque a rotina. Esta é a base do app.</p>${fonte(["habito", "capítulos 1 e 3"])}</li>
-      <li><h3>A balança do prazer</h3><p>Prazer demais, repetido, pesa para o lado do desconforto. Criar distância entre a vontade e o ato ajuda a reequilibrar.</p>${fonte(["dopamina", "capítulos 3 e 5"])}</li>
-      <li><h3>A pausa antes de agir</h3><p>Respirar e esperar cria um espaço entre a vontade e o ato. A respiração quadrática é um exercício conhecido de relaxamento e não vem dos livros.</p>${fonte(["dopamina", "capítulo 5"])}</li>
-      <li><h3>O “ainda não”</h3><p>Uma recaída mostra o que ajustar no plano. Ela não define quem você é.</p>${fonte(["mindset", "capítulo 8"])}</li>
+      <li><h3>A balança do prazer</h3><p>Prazer repetido faz a balança pesar para o lado do desconforto. Criar barreiras ajuda a não agir no impulso.</p>${fonte(["dopamina", "capítulos 3 e 5"])}</li>
+      <li><h3>A pausa antes de agir</h3><p>Criar barreiras funciona como um botão de pausa entre o desejo e a ação.</p>${fonte(["dopamina", "capítulo 5"])}<p>A respiração quadrática não vem dos livros. Ela é um exercício de relaxamento para momentos de estresse.</p>${fonte("cleveland")}</li>
+      <li><h3>O “ainda não”</h3><p>Força de vontade não é algo fixo. Quando não dá certo, vale mudar a estratégia em vez de se culpar.</p>${fonte(["mindset", "capítulo 8"])}</li>
     </ul>
     <h2>Referências</h2>
     <ul class="referencias">${REFERENCIAS.map(r => `<li>${r}</li>`).join("")}</ul>
+    <h2>Fontes de saúde</h2>
+    <ul class="referencias">${Object.values(FONTES).map(f => `<li><a href="${f.link}" target="_blank" rel="noopener noreferrer">${f.nome}</a></li>`).join("")}</ul>
     <div class="acoes"><a class="botao claro" href="#/feedback">Opinar sobre o app</a></div>
     ${ASSINATURA}
   `);
@@ -570,12 +632,13 @@ function navegar() {
   else if (tela === "resultado" && temaExiste) telaResultado(id);
   else if (tela === "plano" && temaExiste) telaPlano(id);
   else if (tela === "vontade") telaVontade(Object.hasOwn(EXERCICIOS, id || "") ? id : Object.keys(EXERCICIOS)[0]);
+  else if (tela === "entender") temaExiste ? telaProblemas(id) : telaEntender();
   else if (tela === "ajuda") telaAjuda();
   else if (tela === "sobre") telaSobre();
   else if (tela === "feedback") telaDeFeedback();
   else telaInicio();
 
-  const aba = ["vontade", "ajuda", "sobre"].includes(tela) ? tela : tela === "" ? "inicio" : null;
+  const aba = ["vontade", "entender", "ajuda"].includes(tela) ? tela : tela === "" ? "inicio" : null;
   document.querySelectorAll(".barra a").forEach(a => {
     if (a.dataset.aba === aba) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");

@@ -11,7 +11,8 @@ Projeto da disciplina Atividade Extensionista II (CST em Análise e Desenvolvime
 3. Ela monta um plano: mantém a deixa e a recompensa e troca a rotina.
 4. O app mostra onde buscar ajuda gratuita.
 5. O botão "Estou com vontade agora" abre uma respiração guiada.
-6. Um formulário opcional recolhe a opinião sobre o app.
+6. A área "Entenda o hábito" explica como o hábito nasce e os problemas de cada tema, sempre com a fonte.
+7. Um formulário opcional recolhe a opinião sobre o app.
 
 O app não faz diagnóstico. As perguntas e a regra do resultado foram escritas para este projeto e não são um teste clínico validado.
 
@@ -47,4 +48,4 @@ Feito com HTML, CSS e JavaScript, sem bibliotecas.
 
 - DUHIGG, Charles. **O poder do hábito**: por que fazemos o que fazemos na vida e nos negócios. Tradução: Rafael Mantovani. Rio de Janeiro: Objetiva, 2012.
 - LEMBKE, Anna. **Nação dopamina**: por que o excesso de prazer está nos deixando infelizes e o que podemos fazer para mudar. Tradução: Elisa Nazarian. São Paulo: Vestígio, 2022.
-- DWECK, Carol S. **Mindset**: a nova psicologia do sucesso. São Paulo: Objetiva, 2017.
+- DWECK, Carol S. **Mindset**: a nova psicologia do sucesso. Tradução: S. Duarte. Rio de Janeiro: Objetiva, 2017.
