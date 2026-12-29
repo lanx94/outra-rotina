@@ -36,6 +36,7 @@ Depois abra http://localhost:8000. O envio do formulário só funciona com o app
 | `js/conteudo.js` | Perguntas, textos, contatos de ajuda e referências |
 | `js/app.js` | Telas, navegação, resultado e plano |
 | `css/estilo.css` | Visual, com modo claro e escuro |
+| `marca/` e `fontes/` | Logotipo da Marineli Systems e fontes Montserrat e Inter (licença OFL) |
 | `sw.js` e `manifest.webmanifest` | Instalação no celular e uso sem internet |
 | `netlify.toml` | Publicação e regras de segurança |
 

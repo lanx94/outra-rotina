@@ -6,7 +6,9 @@ const VERSAO = "outra-rotina-v1";
 const ARQUIVOS = [
   "./", "index.html", "css/estilo.css", "js/conteudo.js", "js/app.js",
   "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png",
-  "fontes/atkinson-400.woff2", "fontes/atkinson-700.woff2", "fontes/atkinson-800.woff2"
+  "icones/favicon.svg", "marca/simbolo-positivo.svg", "marca/simbolo-negativo.svg",
+  "marca/logo-positivo.png", "marca/logo-negativo.png",
+  "fontes/inter-400.woff2", "fontes/inter-600.woff2", "fontes/montserrat-700.woff2", "fontes/montserrat-800.woff2"
 ];
 
 self.addEventListener("install", e => {

@@ -52,7 +52,7 @@ const ICONES = {
   pornografia: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/>'
 };
 function icone(id) {
-  return `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[id]}</svg>`;
+  return `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[id]}</svg>`;
 }
 
 function fonte(f) {
@@ -67,6 +67,12 @@ function cartaoAjuda(id) {
 
 const LINHA_CVV = `
   <a class="telefone" href="tel:188"><strong>188</strong><span>CVV. Conversa sigilosa, 24 horas, ligação gratuita</span></a>`;
+
+const ASSINATURA = `
+  <footer class="assinatura">
+    <img class="so-claro" src="marca/logo-positivo.png" alt="Marineli Systems" width="560" height="230">
+    <img class="so-escuro" src="marca/logo-negativo.png" alt="Marineli Systems" width="560" height="230">
+  </footer>`;
 
 /* ---------- Telas ---------- */
 
@@ -85,6 +91,7 @@ function telaInicio() {
     </ul>
     <p class="miudo">Sem cadastro. Suas respostas não são salvas nem enviadas. O app não faz diagnóstico.</p>
     <div id="instalar"></div>
+    ${ASSINATURA}
   `);
   mostrarInstalacao();
 }
@@ -97,7 +104,7 @@ function telaTema(id) {
     <p>São 9 perguntas. Pense nos <strong>últimos três meses</strong> e responda com sinceridade. Só você vai ver.</p>
     <p>No final, o app mostra os sinais que você marcou e o que cada um quer dizer. É uma reflexão, não um exame. Só um profissional pode dar diagnóstico.</p>
     ${t.semPlano ? `<p class="alerta">${t.abstinencia}</p>` : ""}
-    <button class="botao" id="comecar">Começar</button>
+    <button class="botao verde" id="comecar">Começar</button>
   `);
   document.getElementById("comecar").onclick = () => {
     estado.tema = id;
@@ -184,7 +191,7 @@ function telaResultado(id) {
     <section class="chamada">
       <h2>Monte sua outra rotina</h2>
       <p>Quem muda um hábito costuma manter o gatilho e a recompensa, e trocar só o que faz no meio. O app ajuda você a escrever esse plano em 4 passos.</p>
-      <a class="botao" href="#/plano/${id}">Montar meu plano</a>
+      <a class="botao verde" href="#/plano/${id}">Montar meu plano</a>
     </section>`;
 
   desenhar(`
@@ -254,7 +261,7 @@ function telaPlano(id) {
       </fieldset>
 
       <p id="erro-plano" class="erro" role="alert"></p>
-      <button class="botao" type="submit">Ver meu plano</button>
+      <button class="botao verde" type="submit">Ver meu plano</button>
     </form>
     <div id="plano-pronto"></div>
   `);
@@ -362,6 +369,7 @@ function telaSobre() {
     <h2>Referências</h2>
     <ul class="referencias">${REFERENCIAS.map(r => `<li>${r}</li>`).join("")}</ul>
     <div class="acoes"><a class="botao claro" href="#/feedback">Opinar sobre o app</a></div>
+    ${ASSINATURA}
   `);
 }
 
