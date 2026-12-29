@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Outra Rotina</title>
+  <meta name="description" content="Entenda seus hábitos, perceba sinais de atenção e saiba onde buscar ajuda. Gratuito, sem cadastro e sem diagnóstico.">
+  <meta name="theme-color" content="#0e5563">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="#/">
+      <img src="icones/icone-192.png" alt="" width="32" height="32">
+      Outra Rotina
+    </a>
+    <a class="topo-ajuda" href="#/ajuda">Ajuda agora</a>
+  </header>
+
+  <!-- As telas são desenhadas aqui dentro pelo js/app.js -->
+  <main id="conteudo" tabindex="-1"></main>
+
+  <!-- O formulário fica no HTML porque o Netlify precisa encontrá-lo na publicação -->
+  <section id="tela-feedback" class="tela" hidden>
+    <h1 tabindex="-1">O que você achou do app?</h1>
+    <p>Sua opinião ajuda a melhorar o projeto. Não conte aqui nada sobre o seu hábito.</p>
+    <form name="feedback" method="POST" data-netlify="true" netlify-honeypot="nao-preencher">
+      <input type="hidden" name="form-name" value="feedback">
+      <p hidden><label>Não preencha <input name="nao-preencher"></label></p>
+
+      <label class="campo">Nome ou apelido <span>(opcional)</span>
+        <input type="text" name="nome" autocomplete="off" maxlength="60">
+      </label>
+
+      <fieldset>
+        <legend>O app foi fácil de usar?</legend>
+        <label><input type="radio" name="facilidade" value="Sim" required> Sim</label>
+        <label><input type="radio" name="facilidade" value="Mais ou menos"> Mais ou menos</label>
+        <label><input type="radio" name="facilidade" value="Não"> Não</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ele fez você pensar sobre seus hábitos?</legend>
+        <label><input type="radio" name="reflexao" value="Sim" required> Sim</label>
+        <label><input type="radio" name="reflexao" value="Mais ou menos"> Mais ou menos</label>
+        <label><input type="radio" name="reflexao" value="Não"> Não</label>
+      </fieldset>
+
+      <label class="campo">O que você mudaria? <span>(opcional)</span>
+        <textarea name="comentario" rows="4" maxlength="800"></textarea>
+      </label>
+
+      <p class="miudo">Ao enviar, você concorda que esta opinião, com o nome que escreveu e a data do envio, seja usada no relatório de um trabalho da faculdade. Suas respostas do questionário não são enviadas.</p>
+      <button class="botao" type="submit">Enviar opinião</button>
+      <p id="aviso-feedback" role="status"></p>
+    </form>
+  </section>
+
+  <nav class="barra" aria-label="Principal">
+    <a href="#/" data-aba="inicio">Início</a>
+    <a href="#/ajuda" data-aba="ajuda">Buscar ajuda</a>
+    <a href="#/sobre" data-aba="sobre">Sobre</a>
+  </nav>
+
+  <noscript>Este app precisa do JavaScript ligado. Se você precisa conversar agora, ligue 188 (CVV), 24 horas, ligação gratuita.</noscript>
+  <script src="js/conteudo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
