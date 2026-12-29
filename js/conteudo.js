@@ -20,7 +20,23 @@ const FONTES = {
   senad: { nome: "Secretaria Nacional Antidrogas, Cartilha sobre maconha, cocaína e inalantes, 2005", link: "https://saude.sp.gov.br/resources/ses/perfil/cidadao/orientacao/cartilha_sobre_maconha_cocaina_e_inalantes.pdf" },
   ismp: { nome: "ISMP Brasil, boletim sobre benzodiazepínicos, 2020", link: "https://proqualis.fiocruz.br/sites/proqualis.fiocruz.br/files/BENZODIAZEP%C3%8DNICOS%20ERROS%20DE%20MEDICA%C3%87%C3%83O%2C%20RISCOS%20E%20PR%C3%81TICAS%20SEGURAS%20NA%20UTILIZA%C3%87%C3%83O.pdf" },
   cid11: { nome: "Kraus e outros, World Psychiatry, 2018", link: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5775124/" },
-  cleveland: { nome: "Cleveland Clinic, Box breathing", link: "https://health.clevelandclinic.org/box-breathing-benefits" }
+  cleveland: { nome: "Cleveland Clinic, Box breathing", link: "https://health.clevelandclinic.org/box-breathing-benefits" },
+  /* Dados em números, aprovados por Lucas em 29/12/2026 */
+  lenadAlcool: { nome: "Unifesp, LENAD III, álcool", link: "https://lenad.uniad.org.br/cadernos-lenad/alcool_vf2-161025.pdf" },
+  lenadTabaco: { nome: "Unifesp, LENAD III, tabaco", link: "https://lenad.uniad.org.br/cadernos-lenad/Caderno-LENAD-III-tabaco-defs.pdf" },
+  lenadCannabis: { nome: "Unifesp, LENAD III, cannabis", link: "https://lenad.uniad.org.br/cadernos-lenad/cannabis_SPA-exAT.pdf" },
+  lenadCocaina: { nome: "Unifesp, LENAD III, cocaína e crack", link: "https://lenad.uniad.org.br/cadernos-lenad/cocaina_crack_vf_04_300725.pdf" },
+  lenadApostas: { nome: "Unifesp, LENAD III, jogos de aposta", link: "https://lenad.uniad.org.br/cadernos-lenad/Caderno-Jogos-de-Aposta-LENAD-III.pdf" },
+  lnud: { nome: "Fiocruz, III Levantamento Nacional sobre o Uso de Drogas", link: "https://www.arca.fiocruz.br/handle/icict/34614" },
+  vigitel: { nome: "Ministério da Saúde, Vigitel Brasil 2006-2024", link: "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/vigitel/vigitel-brasil-2006-2024.pdf/@@download/file" },
+  incaNota: { nome: "INCA, nota técnica do Dia Nacional de Combate ao Fumo 2026", link: "https://ninho.inca.gov.br/jspui/handle/123456789/18212" },
+  brandao: { nome: "Brandão e outros, Journal of Addictive Diseases, 2022", link: "https://pubmed.ncbi.nlm.nih.gov/34515623/" },
+  bothe: { nome: "Bőthe e outros, Addiction, 2024", link: "https://researchonline.jcu.edu.au/82594/" },
+  caixa: { nome: "Caixa, Mega-Sena", link: "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx" },
+  mp1407: { nome: "Presidência da República, MP 1.407/2026", link: "https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1407.htm" },
+  mp1394: { nome: "Presidência da República, MP 1.394/2026", link: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1394.htm" },
+  fazenda: { nome: "Ministério da Fazenda, balanço das apostas em 2025", link: "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/janeiro/em-um-ano-de-mercado-regulado-spa-registra-mais-de-25-mil-sites-ilegais-bloqueados" },
+  portaria1207: { nome: "Portaria SPA/MF 1.207/2024, Anexo I, item 28, reproduzida pelo BNLData (site do setor)", link: "https://bnldata.com.br/legislacao/portaria-spa-mf-no-1-207-de-29-de-julho-de-2024-estabelece-os-requisitos-tecnicos-dos-jogos-on-line-e-dos-estudios-de-jogos-ao-vivo/" }
 };
 
 const LIVROS = {
@@ -245,8 +261,8 @@ const ENTENDER = [
 
 /*
   Problemas de cada tema.
-  "numeros" fica vazio até as fontes serem aprovadas. Formato de cada item:
-  { valor: "...", texto: "...", fonte: "chave de FONTES" ou ["livro", "capítulo"] }
+  "numeros": dados do Brasil. "mundo": dados do livro Nação Dopamina, que não são do Brasil.
+  Formato: { valor: "...", texto: "...", publico: "quem foi medido e o ano", fonte: "chave de FONTES", ["chave", "página"] ou ["livro", "capítulo"] }
 */
 const PROBLEMAS = {
   alcool: {
@@ -257,7 +273,14 @@ const PROBLEMAS = {
       { titulo: "Na segurança", texto: "Contribui para acidentes de trânsito, quedas, afogamentos, violência e suicídio.", fonte: "omsAlcool" },
       { titulo: "Na vida", texto: "O uso pesado por muito tempo pode trazer problemas na família, no trabalho e com dinheiro.", fonte: "omsAlcool" },
       { titulo: "Bom saber", texto: "Não existe forma de beber totalmente sem risco. O risco muda com a quantidade, a frequência, a idade e a saúde de cada um.", fonte: "omsAlcool" }
-    ], numeros: []
+    ], numeros: [
+      { valor: "11,5%", texto: "Têm transtorno por uso de álcool: cerca de 1 em cada 9 pessoas. A conta inclui casos leves.", publico: "14 anos ou mais, 2023", fonte: ["lenadAlcool", "p. 9 e 69"] },
+      { valor: "1,5%", texto: "Têm dependência de álcool, um critério mais restrito: cerca de 2,3 milhões de pessoas. Como o critério e o público são outros, não dá para comparar com o número de cima.", publico: "12 a 65 anos, 2015", fonte: ["lnud", "p. 126"] }
+    ], mundo: [
+      { valor: "+84%", texto: "Foi quanto a dependência de álcool subiu entre as mulheres. Entre pessoas acima de 65 anos, subiu 50%.", publico: "Estados Unidos, 2002 a 2013", fonte: ["dopamina", "capítulo 1"] },
+      { valor: "80%", texto: "Dos homens internados em um estudo, 80% já não tinham critérios de depressão clínica depois de um mês sem beber.", publico: "Estudo de Schuckit, ano não informado", fonte: ["dopamina", "capítulo 4"] },
+      { valor: "1,5%", texto: "Das doenças no mundo são atribuídas ao álcool e às drogas ilícitas. Nos Estados Unidos, são mais de 5%.", publico: "Mundo e Estados Unidos, ano não informado", fonte: ["dopamina", "capítulo 1"] }
+    ]
   },
   drogas: {
     ciclo: ["Uma pausa no trabalho", "Fumar", "Alguns minutos de descanso e conversa"],
@@ -267,7 +290,17 @@ const PROBLEMAS = {
       { titulo: "Maconha", texto: "Pode causar dependência. O uso crônico prejudica a memória e irrita as vias respiratórias. Em doses altas, pode provocar confusão, pânico e alucinações.", fonte: "senad" },
       { titulo: "Cocaína e crack", texto: "Causam dependência. Aceleram o coração e aumentam a pressão. Quando o efeito passa, podem vir exaustão e depressão, o que empurra para um novo uso. A overdose pode matar.", fonte: "senad" },
       { titulo: "Inalantes", texto: "Podem causar morte súbita e, em quem usa há muito tempo, danos ao cérebro que não têm volta.", fonte: "senad" }
-    ], numeros: []
+    ], numeros: [
+      { valor: "11,7%", texto: "Fumam cigarro.", publico: "14 anos ou mais, 2023", fonte: ["lenadTabaco", "p. 56"] },
+      { valor: "11,5%", texto: "Dos adultos das capitais fumam.", publico: "Capitais e Distrito Federal, 2024", fonte: ["vigitel", "p. 100"] },
+      { valor: "3,2%", texto: "Têm dependência de nicotina: cerca de 4,9 milhões de pessoas.", publico: "12 a 65 anos, 2015", fonte: ["lnud", "p. 98"] },
+      { valor: "477", texto: "Mortes por dia ligadas ao tabaco.", publico: "Brasil, estudo de 2024", fonte: ["incaNota", "p. 6 do PDF"] },
+      { valor: "1,2%", texto: "Têm transtorno por uso de maconha: cerca de 2 milhões de pessoas.", publico: "14 anos ou mais, 2023", fonte: ["lenadCannabis", "p. 87"] },
+      { valor: "0,72%", texto: "Têm dependência de cocaína ou crack: cerca de 1,19 milhão de pessoas.", publico: "14 anos ou mais, 2023", fonte: ["lenadCocaina", "p. 58 do PDF"] }
+    ], mundo: [
+      { valor: "6 milhões", texto: "De mortes estimadas por ano ligadas ao cigarro. São vendidos 6,5 trilhões de cigarros por ano.", publico: "Mundo, ano não informado", fonte: ["dopamina", "capítulo 1"] },
+      { valor: "+150%", texto: "Foi quanto a nicotina aumentou a liberação de dopamina. O chocolate aumentou 55%, o sexo 100%, a cocaína 225% e a anfetamina 1.000%.", publico: "Estudo em ratos", fonte: ["dopamina", "capítulo 3"] }
+    ]
   },
   medicamentos: {
     ciclo: ["Deitar e não conseguir dormir", "Tomar um calmante por conta própria", "Alívio rápido"],
@@ -277,16 +310,31 @@ const PROBLEMAS = {
       { titulo: "Causa dependência", texto: "Na retirada podem aparecer ansiedade, insônia, irritação, tremor, suor e coração acelerado.", fonte: "ismp" },
       { titulo: "Na mente", texto: "O uso prolongado pode prejudicar a memória e a atenção e causar confusão mental.", fonte: "ismp" },
       { titulo: "Bom saber", texto: "A retirada é lenta, com redução da dose ao longo de semanas. Só faça isso com um profissional de saúde.", fonte: "ismp" }
-    ], numeros: []
+    ], numeros: [
+      { valor: "2,1 milhões", texto: "Usaram calmantes (benzodiazepínicos) sem receita ou fora da prescrição em 12 meses.", publico: "12 a 65 anos, 2015", fonte: ["lnud", "p. 100"] },
+      { valor: "2,2 milhões", texto: "Usaram opiáceos sem receita ou fora da prescrição em 12 meses.", publico: "12 a 65 anos, 2015", fonte: ["lnud", "p. 100"] },
+      { valor: "0,2%", texto: "Têm dependência de calmantes.", publico: "12 a 65 anos, 2015", fonte: ["lnud", "p. 132"] }
+    ], mundo: [
+      { valor: "+67%", texto: "Foi quanto cresceu o número de adultos com receita de benzodiazepínicos: de 8,1 para 13,5 milhões.", publico: "Estados Unidos, 1996 a 2013", fonte: ["dopamina", "capítulo 2"] },
+      { valor: "1 em cada 10", texto: "Ou mais: é a parte das pessoas que toma antidepressivo.", publico: "Estados Unidos, ano não informado", fonte: ["dopamina", "capítulo 2"] }
+    ]
   },
   apostas: {
+    lei: { texto: "As bets, que são as apostas esportivas e os jogos online, estão proibidas no Brasil desde 25 de setembro de 2026 por uma medida provisória, que ainda depende do Congresso. A proibição não atinge a Mega-Sena.", fonte: "mp1394" },
     ciclo: ["Uma notificação do aplicativo", "Apostar", "A emoção de talvez ganhar"],
     itens: [
       { titulo: "No dinheiro", texto: "Pode levar à pobreza, porque tira da casa o dinheiro de itens essenciais.", fonte: "omsApostas" },
       { titulo: "Nas relações", texto: "Os danos incluem fim de relacionamentos e violência na família.", fonte: "omsApostas" },
       { titulo: "Na mente", texto: "Está ligada a mais casos de transtornos mentais e de suicídio. Se você pensa nisso, ligue 188 agora.", fonte: "omsApostas" },
       { titulo: "O truque do “quase”", texto: "Em um estudo, o cérebro de jogadores com problema reagiu à quase vitória de um jeito parecido com a vitória. Caça-níqueis foram reprogramados para mostrar mais “quases”.", fonte: ["habito", "capítulo 9"] }
-    ], numeros: []
+    ], numeros: [
+      { valor: "17,6%", texto: "Apostaram no último ano: cerca de 28 milhões de pessoas.", publico: "14 anos ou mais, 2023", fonte: ["lenadApostas", "p. 32"] },
+      { valor: "7,3%", texto: "Têm jogo de risco ou problemático: cerca de 10,9 milhões de pessoas.", publico: "14 anos ou mais, 2023", fonte: ["lenadApostas", "p. 40 e 41"] },
+      { valor: "0,8%", texto: "Têm provável transtorno do jogo: cerca de 1,4 milhão de pessoas.", publico: "14 anos ou mais, 2023", fonte: ["lenadApostas", "p. 40"] },
+      { valor: "55,2%", texto: "Dos adolescentes que apostaram no último ano têm jogo de risco ou problemático. Entre quem usa sites de apostas esportivas, são 66,8%.", publico: "Quem apostou no último ano, 2023", fonte: ["lenadApostas", "p. 43 e 48"] }
+    ], mundo: [
+      { valor: "Perder também prende", texto: "Pessoas com jogo patológico tiveram aumento marcante de dopamina também ao perder. A liberação foi maior quando a chance de ganhar era perto de 50%.", publico: "Estudo de Linnet e colegas, 2010", fonte: ["dopamina", "capítulo 3"] }
+    ], banca: true
   },
   videogames: {
     ciclo: ["Tédio depois da aula ou do trabalho", "Jogar", "Desafio e companhia online"],
@@ -294,7 +342,9 @@ const PROBLEMAS = {
       { titulo: "Quando é transtorno", texto: "A Organização Mundial da Saúde reconhece o transtorno do jogo eletrônico: perder o controle, colocar o jogo acima de outras atividades e continuar apesar dos prejuízos.", fonte: "omsJogos" },
       { titulo: "No que reparar", texto: "Observe o tempo que você passa jogando e mudanças na sua saúde física, na sua mente e na convivência com as pessoas.", fonte: "omsJogos" },
       { titulo: "Bom saber", texto: "Jogar não é doença. Os estudos indicam que o transtorno atinge só uma pequena parte de quem joga.", fonte: "omsJogos" }
-    ], numeros: []
+    ], numeros: [
+      { valor: "28,17%", texto: "Dos alunos ouvidos tinham uso problemático de videogames. Este número não vale para o país inteiro. Não encontramos pesquisa nacional sobre o tema.", publico: "3.939 alunos do 8º ano, publicado em 2022", fonte: "brandao" }
+    ]
   },
   pornografia: {
     ciclo: ["Estar só, à noite, com o celular", "Ver pornografia", "Aliviar a tensão ou a solidão"],
@@ -303,8 +353,41 @@ const PROBLEMAS = {
       { titulo: "O que ainda se discute", texto: "Os especialistas ainda debatem se esse transtorno deve ser chamado de vício. Na CID-11 ele aparece como transtorno do controle de impulsos.", fonte: "cid11" },
       { titulo: "Acesso fácil", texto: "Quanto mais fácil o acesso a algo que dá prazer rápido, maior o risco de dependência.", fonte: ["dopamina", "capítulo 1"] },
       { titulo: "Bom saber", texto: "Sentir culpa por motivo moral, sozinho, não quer dizer que a pessoa tem um transtorno.", fonte: "cid11" }
-    ], numeros: []
+    ], numeros: [
+      { valor: "6,3%", texto: "Dos participantes tinham risco de uso problemático de pornografia. Este número não vale para o país inteiro. Não encontramos pesquisa nacional sobre o tema. Outros dois questionários do mesmo estudo deram 17,7% e 24,9%.", publico: "3.324 participantes do Brasil, publicado em 2024", fonte: ["bothe", "p. 9 do PDF"] }
+    ]
   }
+};
+
+/*
+  Por que a banca sempre ganha. As contas foram feitas para o app com os dados oficiais das fontes.
+  A parte dos prêmios da Mega-Sena vem da MP 1.407, de 10/12/2026, e pode mudar.
+*/
+const BANCA = {
+  intro: "Quem organiza o jogo devolve em prêmios menos do que recebe. Quanto mais a pessoa joga, mais a perda dela se aproxima dessa diferença.",
+  topicos: [
+    { titulo: "Mega-Sena: qual é a chance?",
+      texto: "A aposta de 6 números custa R$ 6,00.",
+      tabela: [["Aposta", "Preço", "Chance na sena"], ["6 números", "R$ 6,00", "1 em 50.063.860"], ["7 números", "R$ 42,00", "1 em 7.151.980"], ["15 números", "R$ 30.030,00", "1 em 10.003"]],
+      lista: ["Com 6 números, a chance é de 1 em 154.518 na quina e de 1 em 2.332 na quadra.", "<b>Jogar mais números não dá vantagem.</b> Com 7 números a chance é 7 vezes maior, e o preço também."],
+      fontes: ["caixa"] },
+    { titulo: "Mega-Sena: para onde vai o dinheiro?",
+      texto: "Só 41,68% do dinheiro arrecadado vai para prêmios, já contando o imposto de renda.",
+      calculo: true,
+      lista: ["<b>Em média, cada aposta de R$ 6,00 perde R$ 3,50.</b> A conta é 6,00 × 41,68% = R$ 2,50 de volta.", "<b>Uma vida apostando:</b> uma aposta simples nos 3 sorteios da semana, por 50 anos, custa R$ 46.800. A chance de acertar a sena ao menos uma vez é de cerca de 1 em 6.419, ou 0,016%.", "<b>Todas as combinações:</b> custariam R$ 300.383.160.", "<b>Compare:</b> tirar 25 caras seguidas na moeda (1 em 33.554.432) é mais provável do que acertar a sena com uma aposta simples."],
+      fontes: ["mp1407", "caixa"] },
+    { titulo: "Bets: quanto as pessoas perderam?",
+      texto: "Em 2025, 25,2 milhões de brasileiros apostaram nas empresas autorizadas, que ficaram com cerca de R$ 37 bilhões depois de pagar os prêmios.",
+      calculo: true,
+      lista: ["<b>Perda média:</b> cerca de R$ 1.468 por apostador no ano."],
+      fontes: ["fazenda"] },
+    { titulo: "Bets: e se eu reapostar o que sobrou?",
+      texto: "As regras de 2024 exigiam que cada jogo online devolvesse, em teoria, pelo menos 85% do valor apostado. Com esse mínimo, quem começa com R$ 1.000 e reaposta tudo fica, em média, com:",
+      calculo: true,
+      tabela: [["Rodadas", "Sobra média"], ["1", "R$ 850,00"], ["5", "R$ 443,71"], ["10", "R$ 196,87"], ["20", "R$ 38,76"]],
+      lista: ["É uma média matemática. Uma pessoa pode ganhar em uma rodada, mas o conjunto dos apostadores perde."],
+      fontes: ["portaria1207"] }
+  ]
 };
 
 /* ---------- Exercícios para a hora da vontade ----------

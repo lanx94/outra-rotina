@@ -57,8 +57,10 @@ function icone(id) {
 
 function fonte(f) {
   if (!f) return "";
-  if (Array.isArray(f)) return `<p class="fonte">Fonte: ${LIVROS[f[0]]}, ${f[1]}</p>`;
-  return `<p class="fonte">Fonte: <a href="${FONTES[f].link}" target="_blank" rel="noopener noreferrer">${FONTES[f].nome}</a></p>`;
+  const [chave, local] = Array.isArray(f) ? f : [f, ""];
+  const onde = local ? `, ${local}` : "";
+  if (LIVROS[chave]) return `<p class="fonte">Fonte: ${LIVROS[chave]}${onde}</p>`;
+  return `<p class="fonte">Fonte: <a href="${FONTES[chave].link}" target="_blank" rel="noopener noreferrer">${FONTES[chave].nome}</a>${onde}</p>`;
 }
 
 function cartaoAjuda(id) {
@@ -518,12 +520,41 @@ function telaEntender() {
   `);
 }
 
+function listaNumeros(titulo, itens, aviso = "") {
+  return `<h2>${titulo}</h2>${aviso ? `<p>${aviso}</p>` : ""}
+    <ul class="numeros">${itens.map(n => `
+      <li><strong>${n.valor}</strong><p>${n.texto}</p><p class="publico">Quem e quando: ${n.publico}</p>${fonte(n.fonte)}</li>`).join("")}
+    </ul>`;
+}
+
+function tabela([titulos, ...linhas]) {
+  return `<table class="tabela">
+    <thead><tr>${titulos.map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead>
+    <tbody>${linhas.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table>`;
+}
+
+function secaoBanca() {
+  return `<h2>Por que a banca sempre ganha</h2><p>${BANCA.intro}</p>
+    <div class="topicos">${BANCA.topicos.map(t => `
+      <details>
+        <summary>${t.titulo}</summary>
+        <p>${t.texto}</p>
+        ${t.tabela ? tabela(t.tabela) : ""}
+        <ul class="contas">${t.lista.map(x => `<li>${x}</li>`).join("")}</ul>
+        ${t.calculo ? `<p class="miudo">Cálculo feito para este app a partir dos dados da fonte.</p>` : ""}
+        ${t.fontes.map(fonte).join("")}
+      </details>`).join("")}
+    </div>`;
+}
+
 function telaProblemas(id) {
   const p = PROBLEMAS[id];
   const [deixa, rotina, recompensa] = p.ciclo;
   desenhar(`
     <a class="voltar" href="#/entender">Entenda o hábito</a>
     <h1 tabindex="-1">${TEMAS[id].nome}: entenda os problemas</h1>
+    ${p.lei ? `<div class="lei"><h2>O que diz a lei</h2><p>${p.lei.texto}</p>${fonte(p.lei.fonte)}</div>` : ""}
     <h2>Um exemplo de ciclo</h2>
     <ol class="ciclo">
       <li class="deixa"><b>Deixa</b>${deixa}</li>
@@ -531,13 +562,14 @@ function telaProblemas(id) {
       <li class="recompensa"><b>Recompensa</b>${recompensa}</li>
     </ol>
     <p class="miudo">Exemplo criado para este app. O seu ciclo pode ser outro.</p>
-    ${p.numeros.length ? `<h2>Em números</h2><ul class="numeros">${p.numeros.map(n =>
-      `<li><strong>${n.valor}</strong><p>${n.texto}</p>${fonte(n.fonte)}</li>`).join("")}</ul>` : ""}
     <h2>O que pode causar</h2>
     ${p.aviso ? `<p>${p.aviso}</p>` : ""}
     <ul class="ideias">
       ${p.itens.map(x => `<li><h3>${x.titulo}</h3><p>${x.texto}</p>${fonte(x.fonte)}</li>`).join("")}
     </ul>
+    ${listaNumeros(p.numeros.length > 1 ? "Em números, no Brasil" : "Um estudo no Brasil", p.numeros)}
+    ${p.banca ? secaoBanca() : ""}
+    ${p.mundo ? listaNumeros("O que diz o livro Nação Dopamina", p.mundo, "Estes dados não são do Brasil.") : ""}
     <div class="acoes">
       <a class="botao verde" href="#/tema/${id}">Responder às 9 perguntas</a>
       <a class="link" href="#/ajuda">Onde buscar ajuda</a>
@@ -580,7 +612,7 @@ function telaSobre() {
     </ul>
     <h2>Referências</h2>
     <ul class="referencias">${REFERENCIAS.map(r => `<li>${r}</li>`).join("")}</ul>
-    <h2>Fontes de saúde</h2>
+    <h2>Fontes de saúde e dos números</h2>
     <ul class="referencias">${Object.values(FONTES).map(f => `<li><a href="${f.link}" target="_blank" rel="noopener noreferrer">${f.nome}</a></li>`).join("")}</ul>
     <div class="acoes"><a class="botao claro" href="#/feedback">Opinar sobre o app</a></div>
     ${ASSINATURA}
