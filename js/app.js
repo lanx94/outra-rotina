@@ -555,7 +555,7 @@ function telaAjuda() {
     <a class="telefone" href="tel:192"><strong>192</strong><span>SAMU. Emergência, overdose ou risco de vida</span></a>
     <p><a class="link" href="https://cvv.org.br/chat/" target="_blank" rel="noopener noreferrer">Prefiro conversar por chat com o CVV</a></p>
     <h2>Atendimento gratuito</h2>
-    <ul class="contatos">${["ubs", "caps", "fumo", "susapostas", "autoexclusao"].map(cartaoAjuda).join("")}</ul>
+    <ul class="contatos">${["ubs", "caps", "fumo", "susapostas"].map(cartaoAjuda).join("")}</ul>
     <h2>Grupos de apoio</h2>
     <ul class="contatos">${["aa", "na", "ja"].map(cartaoAjuda).join("")}</ul>
     <h2>Se você quer ajudar alguém</h2>

@@ -101,7 +101,7 @@ const TEMAS = {
       texto: "Quase ganhar continua sendo perder. Só que, para quem tem problema com jogo, o cérebro reage ao “quase” de um jeito parecido com a vitória, e isso empurra para a próxima aposta.",
       fonte: ["habito", "capítulo 9"]
     },
-    ajuda: ["autoexclusao", "susapostas", "ja", "caps"]
+    ajuda: ["susapostas", "ja", "caps"]
   },
   videogames: {
     nome: "Videogames",
@@ -354,7 +354,10 @@ const BARREIRAS = {
   regra: { texto: "Regra clara", exemplo: "Decidir antes o que está fora: certos lugares, valores ou companhias." }
 };
 
-/* ---------- Onde buscar ajuda (conferido em dezembro de 2026) ---------- */
+/* ---------- Onde buscar ajuda (conferido em dezembro de 2026) ----------
+   A autoexclusão das bets saiu daqui: a plataforma está indisponível desde a MP 1.394/2026,
+   que proibiu as bets. A MP depende de votação no Congresso até março de 2027; conferir de novo depois.
+   Aviso: https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/autoexclusao */
 const AJUDA = {
   caps: { nome: "CAPS", texto: "Centros de Atenção Psicossocial do SUS. Atendem problemas de saúde mental e com álcool e outras drogas, de graça. Você pode ir direto ou ser encaminhado por outro serviço de saúde." },
   ubs: { nome: "Posto de saúde (UBS)", texto: "Atendimento gratuito do SUS perto de casa. Conte o que está acontecendo e peça orientação em saúde mental." },
@@ -362,8 +365,7 @@ const AJUDA = {
   aa: { nome: "Alcoólicos Anônimos", texto: "Grupos gratuitos de apoio para quem quer parar de beber.", link: "https://www.aa.org.br", rotulo: "Abrir aa.org.br" },
   na: { nome: "Narcóticos Anônimos", texto: "Grupos gratuitos de apoio para quem quer parar de usar drogas.", link: "https://www.na.org.br", rotulo: "Abrir na.org.br" },
   ja: { nome: "Jogadores Anônimos", texto: "Grupos gratuitos, com reuniões presenciais e online. Procure por “Jogadores Anônimos” e o nome da sua cidade." },
-  autoexclusao: { nome: "Bloquear meu CPF nas bets", texto: "Serviço gratuito do governo que bloqueia você em todas as casas de apostas autorizadas. Precisa de conta gov.br prata ou ouro.", link: "https://www.gov.br/autoexclusaoapostas", rotulo: "Abrir autoexclusão" },
-  susapostas: { nome: "Consulta online do SUS sobre apostas", texto: "No aplicativo Meu SUS Digital, procure “Não Aposte Sua Saúde”. As consultas são gratuitas, sigilosas e por vídeo." }
+  susapostas: { nome: "Consulta online do SUS sobre apostas", texto: "No aplicativo Meu SUS Digital, entre em “Miniapps” e toque em “Problemas com jogos de apostas?”. Você responde a um autoteste anônimo e, se o risco for moderado ou elevado, é encaminhado para consulta por vídeo, gratuita e sigilosa. Precisa de conta gov.br." }
 };
 
 /* ---------- Referências (ABNT) ---------- */
